@@ -1,0 +1,2 @@
+rules_version = '2';
+service cloud.firestore { match /databases/{database}/documents { match /psc/shared { allow read, create, update: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid in ['REPLACE_WITH_APPROVED_UID']; } } }
